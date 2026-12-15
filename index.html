@@ -512,6 +512,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .comp-texto b{font-size:.95rem}
 .comp-texto b em{font-size:.82rem}
 .onb-fig{margin-top:8px}
+/*ag-css*/
+.ag-fig{margin-top:40px}
+.ag-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--muted)}
+.ag-leg i,.ag-pill::before{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.t-a{--c:#4FBF8F}.t-s{--c:#E9B55A}.t-c{--c:#9FB3D1}
+.ag-leg i{background:var(--c)}.ag-leg i.t-c{background:transparent;border:1.5px dashed var(--c)}
+.ag-grade{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:18px}
+.ag-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ag-eq{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ag-seta{background:#0F5C55;color:#fff;padding:10px 22px 10px 12px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);min-height:58px;display:flex;flex-direction:column;justify-content:center}
+.ag-seta b{font-size:.92rem;line-height:1.2}.ag-seta span{font-size:.7rem;opacity:.85;line-height:1.25}
+.ag-barra{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line)}
+.ag-barra i{background:var(--c)}
+.ag-conta{font-size:.72rem;color:var(--muted)}
+.ag-card{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;padding:8px 10px;background:rgba(5,11,26,.55);display:flex;flex-direction:column;gap:2px}
+.ag-card.t-c{border-left-style:dashed}
+.ag-card b{font-size:.8rem;color:var(--ink);line-height:1.25}
+.ag-card span{font-size:.7rem;color:var(--muted)}
+.ag-card em{font-style:normal;font-size:.64rem;color:var(--c);font-family:var(--f-mono)}
+.ag-gestao{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ag-gestao>div{display:flex;flex-wrap:wrap;gap:8px}
+.ag-pill{font-size:.74rem;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.ag-pill::before{content:"";background:var(--c)}
+.ag-totais{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ag-totais b small{font-size:.72rem;color:var(--muted);font-weight:500}
+@media (max-width:1000px){.ag-grade{grid-template-columns:repeat(3,minmax(0,1fr))}.ag-totais{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.ag-grade{grid-template-columns:1fr}.ag-totais{grid-template-columns:1fr 1fr}}
+/*ag-css-fim*/
 </style>
 </head>
 <body>
@@ -650,6 +678,87 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="bloco"><span class="label">Follow-up</span><h3>Nada fica parado</h3><ul><li>Follow-up semanal por etapa: resposta, reunião e proposta</li><li>Alerta de negócio parado com sugestão de próximo passo</li><li>Monitor da caixa de entrada três vezes ao dia: respostas, bounce e agenda</li><li>Status semanal dos clientes em expansão</li></ul></div>
         <div class="bloco"><span class="label">CRM e gestão</span><h3>O gestor vê tudo</h3><ul><li>Painel diário do funil, em português e inglês</li><li>Painel de tarefas do dia</li><li>Contatos e empresas associados aos negócios; duplicados mesclados</li><li>Resumo semanal de todas as rotinas, com o que falhou</li><li>Post no LinkedIn a cada quinze dias</li></ul></div>
       </div>
+      <!--ag-ini-->
+      <div class="desenho ag-fig" id="agentes">
+        <div class="funil-topo">
+          <span class="fig">FIG. 3 · AGENTES DE IA POR ETAPA, NUMA OPERAÇÃO REAL</span>
+          <div class="ag-leg"><span><i class="t-a"></i>totalmente autônomo</span><span><i class="t-s"></i>semi-autônomo: a IA prepara, a pessoa aprova</span><span><i class="t-c"></i>sob demanda, no chat</span></div>
+        </div>
+        <div class="ag-grade">
+        <div class="ag-col">
+          <span class="ag-eq">Pré-vendas · SDR</span>
+          <div class="ag-seta"><b>Topo do funil</b><span>achar empresas, contatos e dados</span></div>
+          <div class="ag-barra"><i class="t-a" style="flex:1"></i></div>
+          <span class="ag-conta">5 autônomos · 0 semi · 1 sob demanda</span>
+          <div class="ag-card t-a"><b>Varredura de marcas novas</b><span>dados de marketplace + CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-a"><b>Categorização por faturamento</b><span>dados de marketplace + CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-a"><b>Marca, revenda e empresa-mãe</b><span>web + CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-a"><b>Busca de decisores</b><span>Apollo + CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-a"><b>Auditoria de contatos</b><span>LinkedIn + CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-c"><b>Raio-x da marca e estudo de mercado</b><span>dados de marketplace</span><em>sob demanda</em></div>
+        </div>
+        <div class="ag-col">
+          <span class="ag-eq">Pré-vendas · SDR</span>
+          <div class="ag-seta"><b>Primeiro contato</b><span>abordagem multicanal</span></div>
+          <div class="ag-barra"><i class="t-a" style="flex:0.2"></i><i class="t-s" style="flex:0.8"></i></div>
+          <span class="ag-conta">1 autônomos · 4 semi · 1 sob demanda</span>
+          <div class="ag-card t-a"><b>Convites de conexão</b><span>LinkedIn + CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-s"><b>Primeira abordagem no LinkedIn</b><span>LinkedIn + CRM</span><em>semi-autônomo</em></div>
+          <div class="ag-card t-s"><b>Régua de mensagens no LinkedIn</b><span>LinkedIn + CRM</span><em>semi-autônomo</em></div>
+          <div class="ag-card t-s"><b>Fila de ligação por engajamento</b><span>CRM + Apollo</span><em>semi-autônomo</em></div>
+          <div class="ag-card t-s"><b>Negócios parados há 30 dias</b><span>CRM</span><em>semi-autônomo</em></div>
+          <div class="ag-card t-c"><b>E-mail com dados da marca</b><span>dados de marketplace + Gmail</span><em>sob demanda</em></div>
+        </div>
+        <div class="ag-col">
+          <span class="ag-eq">Pré-vendas · SDR</span>
+          <div class="ag-seta"><b>Resposta</b><span>transformar resposta em reunião</span></div>
+          <div class="ag-barra"><i class="t-a" style="flex:0.3333333333333333"></i><i class="t-s" style="flex:0.6666666666666666"></i></div>
+          <span class="ag-conta">2 autônomos · 4 semi</span>
+          <div class="ag-card t-a"><b>Monitor da caixa de entrada</b><span>Gmail + CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-a"><b>Cobrança por e-mail na thread</b><span>Gmail + CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-s"><b>Respostas do LinkedIn</b><span>LinkedIn</span><em>semi-autônomo</em></div>
+          <div class="ag-card t-s"><b>Follow-up de quem respondeu</b><span>CRM</span><em>semi-autônomo</em></div>
+          <div class="ag-card t-s"><b>Follow-up do WhatsApp</b><span>WhatsApp + n8n</span><em>semi-autônomo</em></div>
+          <div class="ag-card t-s"><b>Envio e encerramento de negócios</b><span>LinkedIn + CRM</span><em>semi-autônomo</em></div>
+        </div>
+        <div class="ag-col">
+          <span class="ag-eq">Vendas · closer</span>
+          <div class="ag-seta"><b>Reunião</b><span>reunião e próximo passo</span></div>
+          <div class="ag-barra"><i class="t-a" style="flex:0.8333333333333334"></i><i class="t-s" style="flex:0.16666666666666666"></i></div>
+          <span class="ag-conta">5 autônomos · 1 semi</span>
+          <div class="ag-card t-a"><b>Preparação da semana</b><span>agenda + CRM + dados</span><em>autônomo</em></div>
+          <div class="ag-card t-a"><b>Briefing das reuniões do dia</b><span>agenda + CRM + dados</span><em>autônomo</em></div>
+          <div class="ag-card t-a"><b>Notas da reunião no CRM</b><span>Granola + CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-a"><b>Follow-up pós-reunião</b><span>CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-a"><b>Cobrança por e-mail na thread</b><span>Gmail + CRM</span><em>autônomo</em></div>
+          <div class="ag-card t-s"><b>Confirmação das reuniões</b><span>WhatsApp + agenda</span><em>semi-autônomo</em></div>
+        </div>
+        <div class="ag-col">
+          <span class="ag-eq">Vendas · closer</span>
+          <div class="ag-seta"><b>Proposta e contrato</b><span>proposta na mesa</span></div>
+          <div class="ag-barra"><i class="t-s" style="flex:1"></i></div>
+          <span class="ag-conta">0 autônomos · 1 semi · 3 sob demanda</span>
+          <div class="ag-card t-s"><b>Follow-up das propostas</b><span>CRM</span><em>semi-autônomo</em></div>
+          <div class="ag-card t-c"><b>Proposta com anúncios e concorrentes</b><span>dados + Canva</span><em>sob demanda</em></div>
+          <div class="ag-card t-c"><b>Clarificação de escopo</b><span>CRM + documentos</span><em>sob demanda</em></div>
+          <div class="ag-card t-c"><b>Comparação de contrato</b><span>documentos</span><em>sob demanda</em></div>
+        </div>
+        <div class="ag-col">
+          <span class="ag-eq">Customer Success</span>
+          <div class="ag-seta"><b>Onboarding e expansão</b><span>do contrato ao cliente ativo</span></div>
+          <div class="ag-barra"><i class="t-c" style="flex:1"></i></div>
+          <span class="ag-conta">0 autônomos · 0 semi · 3 sob demanda</span>
+          <div class="ag-card t-c"><b>Pedido técnico ao time de dados</b><span>Jira</span><em>sob demanda</em></div>
+          <div class="ag-card t-c"><b>Raio-x de expansão do cliente</b><span>dados + CRM</span><em>sob demanda</em></div>
+          <div class="ag-card t-c"><b>Contatos associados ao negócio</b><span>CRM</span><em>sob demanda</em></div>
+        </div>
+        </div>
+        <div class="ag-gestao"><span class="ag-eq">Gestão · painéis e CRM</span><div><span class="ag-pill t-a">Painel diário do funil</span><span class="ag-pill t-a">Fotos da semana</span><span class="ag-pill t-a">Fotos de parcerias</span><span class="ag-pill t-a">Empresas prioritárias</span><span class="ag-pill t-a">Status e relatório da reunião de gestão</span><span class="ag-pill t-a">Mapa das rotinas</span><span class="ag-pill t-a">Contatos associados aos negócios</span><span class="ag-pill t-s">Painel de tarefas do dia</span><span class="ag-pill t-s">Post no LinkedIn</span></div></div>
+        <div class="comparativo ag-totais"><div><span>Totalmente autônomos</span><b>20</b></div><div><span>Semi-autônomos</span><b>12</b></div><div><span>Pré-vendas · SDR</span><b>16 <small>agendados</small> + 2 <small>no chat</small></b></div><div><span>Vendas · closer</span><b>7 <small>agendados</small> + 3 <small>no chat</small></b></div><div><span>Customer Success</span><b>0 <small>agendados</small> + 3 <small>no chat</small></b></div></div>
+        <p class="nota-funil">Cada cartão é um agente agendado ligado às ferramentas indicadas. A barra embaixo de cada etapa mostra quanto já roda sem ninguém apertar botão. Mensagem para cliente, mudança de etapa e contrato seguem a regra: a IA prepara, a pessoa decide.</p>
+      </div>
+<!--ag-fim-->
+      
     </div>
   </section>
 

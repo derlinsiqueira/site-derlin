@@ -572,6 +572,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:1000px){.ag-grade{grid-template-columns:repeat(3,minmax(0,1fr))}.ag-totais{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.ag-grade{grid-template-columns:1fr}.ag-totais{grid-template-columns:1fr 1fr}}
 /*ag-css-fim*/
+/*chave-css*/
+.chave-bar{display:flex;margin-bottom:20px}
+.chave button[aria-pressed="true"]{background:var(--blue);color:#06101F}
+.vira{perspective:2000px}
+.vira-in{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+.vira-in>.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
+.vira-in>.face-cs{transform:rotateY(180deg)}
+body[data-modo="cs"] .vira-in{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.vira-in{transition:none}}
+/*chave-css-fim*/
 
 .pf-hero .pf-sub{font-size:1.2rem;color:var(--text);max-width:60ch}
 .pf-hero{padding-block:72px 40px}
@@ -1233,6 +1243,28 @@ var DV=({"cores":{"ia":["var(--ocre)","IA"],"sdr":["#5ED3C1","SDR"],"closer":["v
 var DCS=({"cores":{"ia":["var(--ocre)","IA"],"vendas":["var(--blue)","Vendas"],"cs":["#9FB3D1","CS"],"suporte":["#5ED3C1","Suporte"]},"mercado":[["Embarque","promessa na venda",[["vendas",1]],"na venda","O vendedor fecha sem combinar com o cliente o que é sucesso.","expectativa desalinhada desde o início"],["Passagem de bastão","reunião ou planilha",[["vendas",0.5],["cs",0.5]],"2 dias úteis","O CS recebe o cliente por planilha e precisa perguntar tudo de novo.","o cliente repete a própria história"],["Kick-off","CS prepara na mão",[["cs",1]],"preparo do zero","O CS pesquisa o cliente e monta pauta e boas-vindas do zero, cliente por cliente.","primeiro contato frio e sem padrão"],["Adoção","acompanha quando dá",[["cs",0.6],["suporte",0.4]],"registro à mão","O CS registra cada conversa à mão; dúvida básica vira chamado de suporte.","cliente parado só aparece quando reclama"],["Revisão","sem medição",[["cs",1]],"quando dá","A satisfação não é medida e o valor entregue não é mostrado ao cliente.","renovação decidida no escuro"],["Expansão","só quando o cliente pede",[["vendas",0.5],["cs",0.5]],"sem rotina","A oportunidade de upgrade aparece por acaso, quando aparece.","receita de expansão perdida"]],"ia":[["Embarque","IA prepara o plano",[["ia",0.4],["vendas",0.6]],"na venda","A IA monta o raio-x do cliente e o vendedor combina as metas antes de fechar.","o cliente sabe o que vai receber"],["Passagem de bastão","IA monta a ficha",[["ia",0.7],["cs",0.3]],"no mesmo dia","A IA monta a ficha de passagem com o CRM e as notas das reuniões de venda.","o CS começa sabendo tudo"],["Kick-off","CS com briefing da IA",[["ia",0.3],["cs",0.7]],"pronto antes","Briefing, pauta e e-mail de boas-vindas apresentando o analista ficam prontos antes da reunião.","primeiro contato próximo e padronizado"],["Adoção","IA registra e alerta",[["ia",0.6],["cs",0.4]],"no mesmo dia","A IA registra cada reunião no CRM, cobra o próximo passo e avisa quando o cliente para de usar.","nenhum cliente esquecido"],["Revisão","IA resume, CS apresenta",[["ia",0.5],["cs",0.5]],"a cada ciclo","A IA junta reuniões, uso e pesquisa de satisfação num relatório de valor; o CS apresenta.","o valor entregue fica visível"],["Expansão","IA aponta, Vendas e CS agem",[["ia",0.3],["cs",0.35],["vendas",0.35]],"toda semana","A IA lê os dados de uso e aponta quem está pronto para o plano maior.","upgrade com timing certo"]],"comp":[["Passagem para o CS","contexto se perde","histórico completo"],["Registro no CRM","à mão","automático"],["Cliente parado","visto tarde","alerta no dia"],["Satisfação","não medida","medida a cada ciclo"]]});
 var f1=montaFunil(DV,'funil','funil',' (para cada 100 abordagens)');
 montaFunil(DCS,'funil-cs','cs','');
+try{(function(){
+  var chaves=[].slice.call(document.querySelectorAll('.chave button'));
+  var fig=[].slice.call(document.querySelectorAll('#funil .alterna-eq button'));
+  var casos=[].slice.call(document.querySelectorAll('.alterna-casos button'));
+  var modo='vendas';
+  function muda(m){
+    if(m===modo) return; modo=m;
+    document.body.setAttribute('data-modo',m);
+    chaves.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.modo===m?'true':'false')});
+    document.querySelectorAll('.vira-in').forEach(function(v){
+      var f=v.querySelector('.face-v'), c=v.querySelector('.face-cs');
+      [f,c].forEach(function(x){var on=(x===c)===(m==='cs');x.inert=!on;if(on)x.removeAttribute('aria-hidden');else x.setAttribute('aria-hidden','true');});
+    });
+    var alvo=m==='cs'?'cs':'comercial';
+    fig.forEach(function(b){if(b.dataset.eq===alvo&&b.getAttribute('aria-pressed')!=='true')b.click();});
+    casos.forEach(function(b){if(b.dataset.area===alvo&&b.getAttribute('aria-pressed')!=='true')b.click();});
+    setTimeout(function(){window.dispatchEvent(new Event('resize'));},950);
+  }
+  chaves.forEach(function(b){b.addEventListener('click',function(){muda(b.dataset.modo)})});
+  fig.forEach(function(b){b.addEventListener('click',function(){muda(b.dataset.eq==='cs'?'cs':'vendas')})});
+  casos.forEach(function(b){b.addEventListener('click',function(){muda(b.dataset.area==='cs'?'cs':'vendas')})});
+})();}catch(e){}
 try{(function(){
   var bs=document.querySelectorAll('#funil .alterna-eq button'); if(!f1) return;
   bs.forEach(function(b){b.addEventListener('click',function(){

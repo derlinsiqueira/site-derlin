@@ -572,6 +572,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:1000px){.ag-grade{grid-template-columns:repeat(3,minmax(0,1fr))}.ag-totais{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.ag-grade{grid-template-columns:1fr}.ag-totais{grid-template-columns:1fr 1fr}}
 /*ag-css-fim*/
+/*chave-css*/
+.chave-bar{display:flex;margin-bottom:20px}
+.chave button[aria-pressed="true"]{background:var(--blue);color:#06101F}
+.vira{perspective:2000px}
+.vira-in{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+.vira-in>.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
+.vira-in>.face-cs{transform:rotateY(180deg)}
+body[data-modo="cs"] .vira-in{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.vira-in{transition:none}}
+/*chave-css-fim*/
 </style>
 </head>
 <body>
@@ -588,7 +598,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </header>
   <nav class="secoes" aria-label="Seções do site">
-    <div class="wrap"><div class="trilho"><button type="button" class="grupo" aria-expanded="false" aria-controls="g-quem">Para quem<span class="seta" aria-hidden="true"></span></button><button type="button" class="grupo" aria-expanded="false" aria-controls="g-como">Como funciona<span class="seta" aria-hidden="true"></span></button><a href="#calculadora">Simulação</a><a href="#servicos">Serviços</a><a href="#palestras">Palestras</a><a href="portfolio.html" class="link-portfolio">Portfólio</a><button type="button" class="grupo btn-quem" aria-expanded="false" aria-controls="g-sou">Quem sou<span class="seta" aria-hidden="true"></span></button></div><div class="sub" id="g-quem" hidden><a href="#para-quem">Para quem é</a><a href="#problema">O problema</a></div><div class="sub" id="g-como" hidden><a href="#metodo">Método</a><a href="#o-que-automatizo">O que automatizo</a><a href="#caso">Casos</a><a href="#onboarding">Onboarding com IA</a></div><div class="sub" id="g-sou" hidden><a href="#sobre">Minha jornada</a><a href="#marca">Por que Karmana</a></div></div>
+    <div class="wrap"><div class="trilho"><button type="button" class="grupo" aria-expanded="false" aria-controls="g-quem">Para quem<span class="seta" aria-hidden="true"></span></button><button type="button" class="grupo" aria-expanded="false" aria-controls="g-como">Como funciona<span class="seta" aria-hidden="true"></span></button><a href="#calculadora">Simulação</a><a href="#servicos">Serviços</a><a href="#palestras">Palestras</a><a href="portfolio.html" class="link-portfolio">Portfólio</a><button type="button" class="grupo btn-quem" aria-expanded="false" aria-controls="g-sou">Quem sou<span class="seta" aria-hidden="true"></span></button></div><div class="sub" id="g-quem" hidden><a href="#para-quem">Para quem é</a><a href="#problema">O problema</a></div><div class="sub" id="g-como" hidden><a href="#metodo">Método</a><a href="#o-que-automatizo">O que automatizo</a><a href="#caso">Casos</a><a href="#onboarding">Vendas + CS</a></div><div class="sub" id="g-sou" hidden><a href="#sobre">Minha jornada</a><a href="#marca">Por que Karmana</a></div></div>
   </nav>
 
 <main id="inicio">
@@ -642,6 +652,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <section id="para-quem" style="padding-top:24px">
     <div class="wrap">
+      <div class="chave-bar"><div class="alterna chave" role="group" aria-label="Escolha a equipe"><button type="button" data-modo="vendas" aria-pressed="true">Equipe comercial</button><button type="button" data-modo="cs" aria-pressed="false">Equipe de CS</button></div></div>
+      <div class="vira"><div class="vira-in"><div class="face face-v">
       <div class="sec-head">
         <span class="label"><b>01</b> · Para quem é</span>
         <h2>Para empresas que já vendem e querem vender com menos atrito.</h2>
@@ -660,11 +672,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p>Vendedor sênior gasta tempo pesquisando empresa.</p>
         <p>Ninguém sabe dizer quais negócios estão parados.</p>
       </div>
+      </div><div class="face face-cs" aria-hidden="true" inert>
+      <div class="sec-head">
+        <span class="label"><b>01</b> · Para quem é</span>
+        <h2>Para empresas que já têm cliente e querem que ele fique e cresça.</h2>
+      </div>
+      <div class="quem">
+        <div><h3>Times de Customer Success de 2 a 10 pessoas</h3><p>Já existe carteira e meta de renovação, mas o analista perde horas com registro, preparação e cobrança.</p></div>
+        <div><h3>Empresas SaaS e de assinatura B2B</h3><p>O cliente fecha, mas demora a ver valor, e o cancelamento aparece antes da expansão.</p></div>
+        <div><h3>Operações em que Vendas e CS não se falam</h3><p>A venda promete uma coisa, o onboarding entrega outra e o cliente conta a mesma história duas vezes.</p></div>
+      </div>
+      <div class="sinais">
+        <h3>Sinais de que é hora</h3>
+        <p>O cliente repete no kick-off o que já contou na venda.</p>
+        <p>O cliente parado só aparece quando pede para cancelar.</p>
+        <p>Reunião de CS acaba sem registro no CRM.</p>
+        <p>Ninguém mede a satisfação depois do onboarding.</p>
+        <p>Dúvida básica lota a agenda do analista.</p>
+        <p>Renovação e upgrade aparecem por acaso.</p>
+      </div>
+      </div></div></div>
     </div>
   </section>
 
   <section id="problema" style="padding-top:24px">
     <div class="wrap">
+      <div class="chave-bar"><div class="alterna chave" role="group" aria-label="Escolha a equipe"><button type="button" data-modo="vendas" aria-pressed="true">Equipe comercial</button><button type="button" data-modo="cs" aria-pressed="false">Equipe de CS</button></div></div>
+      <div class="vira"><div class="vira-in"><div class="face face-v">
       <div class="sec-head">
         <span class="label"><b>02</b> · O problema</span>
         <h2>Seu time comercial gasta o dia em tarefas que a IA já faz.</h2>
@@ -674,11 +708,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="dor"><span class="label">Rotina</span><h3>Vendedor virou digitador</h3><p>Pesquisar empresa, montar lista, escrever follow-up, preparar reunião, atualizar planilha. Horas por semana longe do cliente.</p></div>
         <div class="dor"><span class="label">Adoção</span><h3>A IA foi comprada, mas ninguém usa</h3><p>A licença está paga e o time testou duas vezes. Sem processo desenhado e sem dado conectado, a IA vira um chat bonito que não muda o resultado.</p></div>
       </div>
+      </div><div class="face face-cs" aria-hidden="true" inert>
+      <div class="sec-head">
+        <span class="label"><b>02</b> · O problema</span>
+        <h2>Seu time de CS perde o cliente na passagem e no silêncio.</h2>
+      </div>
+      <div class="dores">
+        <div class="dor"><span class="label">Passagem</span><h3>A informação se perde entre Vendas e CS</h3><p>O que foi combinado na venda fica no e-mail do vendedor. O CS começa do zero, e o cliente sente na primeira reunião.</p></div>
+        <div class="dor"><span class="label">Rotina</span><h3>Analista virou apagador de incêndio</h3><p>Preparar reunião, registrar, responder a mesma dúvida, cobrar o cliente. Sobra pouco tempo para gerar valor.</p></div>
+        <div class="dor"><span class="label">Sinal</span><h3>O risco aparece tarde demais</h3><p>Sem medir uso e satisfação, o cliente parado só aparece quando pede para cancelar, e a expansão nunca é oferecida.</p></div>
+      </div>
+      </div></div></div>
     </div>
   </section>
 
   <section id="metodo">
     <div class="wrap">
+      <div class="chave-bar"><div class="alterna chave" role="group" aria-label="Escolha a equipe"><button type="button" data-modo="vendas" aria-pressed="true">Equipe comercial</button><button type="button" data-modo="cs" aria-pressed="false">Equipe de CS</button></div></div>
+      <div class="vira"><div class="vira-in"><div class="face face-v">
       <div class="sec-head">
         <span class="label"><b>03</b> · Método Karmana</span>
         <h2>Seis fases, do chão à órbita.</h2>
@@ -692,12 +739,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="etapa"><span class="n">05 · Adoção</span><h3>Tripulação</h3><p>Treinar o time para pilotar o fluxo novo. Automação que o vendedor não usa não existe.</p><span class="prazo">contínuo</span></div>
         <div class="etapa"><span class="n">06 · Medição</span><h3>Telemetria</h3><p>Os dados da nave: painel com horas devolvidas, velocidade do funil e conversão por etapa.</p><span class="prazo">mensal</span></div>
       </div>
+      </div><div class="face face-cs" aria-hidden="true" inert>
+      <div class="sec-head">
+        <span class="label"><b>03</b> · Método para CS</span>
+        <h2>Seis fases, da venda ao cliente ativo.</h2>
+        <p>Onboarding Orquestrado, de Donna Weber, com Vendas e CS no mesmo trilho e a IA preparando cada passagem.</p>
+      </div>
+      <div class="metodo">
+        <div class="etapa"><span class="n">01 · Embark</span><h3>Embarque</h3><p>Vendas mostra ao cliente o caminho do sucesso antes de fechar.</p><span class="prazo">IA: raio-x e plano de sucesso</span></div>
+        <div class="etapa"><span class="n">02 · Handoff</span><h3>Passagem de bastão</h3><p>O cliente troca de mãos sem repetir a própria história.</p><span class="prazo">IA: ficha de passagem do CRM</span></div>
+        <div class="etapa"><span class="n">03 · Kick-off</span><h3>Início</h3><p>O CS apresenta o analista e alinha metas, prazos e responsáveis.</p><span class="prazo">IA: briefing, pauta e boas-vindas</span></div>
+        <div class="etapa"><span class="n">04 · Adopt</span><h3>Adoção</h3><p>O CS acompanha o uso até o cliente ver o primeiro valor.</p><span class="prazo">IA: registro e alerta de uso parado</span></div>
+        <div class="etapa"><span class="n">05 · Review</span><h3>Revisão</h3><p>Cliente e CS revisam o valor entregue e os próximos objetivos.</p><span class="prazo">IA: satisfação e relatório de valor</span></div>
+        <div class="etapa"><span class="n">06 · Expand</span><h3>Expansão</h3><p>Vendas e CS juntos transformam resultado em expansão da conta.</p><span class="prazo">IA: sinal de upgrade pelo uso</span></div>
+      </div>
+      </div></div></div>
     </div>
   </section>
 
 
   <section id="o-que-automatizo">
     <div class="wrap">
+      <div class="chave-bar"><div class="alterna chave" role="group" aria-label="Escolha a equipe"><button type="button" data-modo="vendas" aria-pressed="true">Equipe comercial</button><button type="button" data-modo="cs" aria-pressed="false">Equipe de CS</button></div></div>
+      <div class="vira"><div class="vira-in"><div class="face face-v">
       <div class="sec-head">
         <span class="label"><b>04</b> · O que a IA assume</span>
         <h2>Rotinas que já rodam todos os dias.</h2>
@@ -711,6 +775,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="bloco"><span class="label">Follow-up</span><h3>Nada fica parado</h3><ul><li>Follow-up semanal por etapa: resposta, reunião e proposta</li><li>Alerta de negócio parado com sugestão de próximo passo</li><li>Monitor da caixa de entrada três vezes ao dia: respostas, bounce e agenda</li><li>Status semanal dos clientes em expansão</li></ul></div>
         <div class="bloco"><span class="label">CRM e gestão</span><h3>O gestor vê tudo</h3><ul><li>Painel diário do funil, em português e inglês</li><li>Painel de tarefas do dia</li><li>Contatos e empresas associados aos negócios; duplicados mesclados</li><li>Resumo semanal de todas as rotinas, com o que falhou</li><li>Post no LinkedIn a cada quinze dias</li></ul></div>
       </div>
+      </div><div class="face face-cs" aria-hidden="true" inert>
+      <div class="sec-head">
+        <span class="label"><b>04</b> · O que a IA assume</span>
+        <h2>Rotinas de IA para o time de CS.</h2>
+        <p>O desenho aplicado numa startup SaaS, com o método de Onboarding Orquestrado, adaptado para o seu CRM, o seu produto e o seu jeito de atender.</p>
+      </div>
+      <div class="catalogo">
+        <div class="bloco"><span class="label">Passagem</span><h3>Começar sabendo tudo</h3><ul><li>Ficha de passagem montada do CRM e das notas da venda</li><li>Metas do cliente registradas antes do kick-off</li><li>Campos obrigatórios no CRM na hora do fechamento</li></ul></div>
+        <div class="bloco"><span class="label">Kick-off</span><h3>Primeiro contato próximo</h3><ul><li>E-mail de boas-vindas apresentando o analista</li><li>Briefing e pauta da reunião prontos</li><li>Trilha de treinamento por plano, com material gravado</li></ul></div>
+        <div class="bloco"><span class="label">Adoção</span><h3>Nenhum cliente esquecido</h3><ul><li>Notas das reuniões registradas no CRM com tarefas</li><li>Alerta de cliente que parou de usar</li><li>Follow-up do próximo passo combinado</li></ul></div>
+        <div class="bloco"><span class="label">Suporte</span><h3>Dúvida básica não vira reunião</h3><ul><li>Triagem de dúvidas com a base de ajuda</li><li>Resposta sugerida para o analista aprovar</li><li>Registro dos temas mais perguntados</li></ul></div>
+        <div class="bloco"><span class="label">Revisão</span><h3>Valor visível</h3><ul><li>Pesquisa de satisfação a cada ciclo</li><li>Relatório de valor para a reunião de revisão</li><li>Aviso de renovação 60 dias antes</li></ul></div>
+        <div class="bloco"><span class="label">Expansão</span><h3>Crescer a conta</h3><ul><li>Sinal de upgrade a partir dos dados de uso</li><li>Oportunidade passada para Vendas com o histórico</li><li>Status semanal dos clientes em expansão</li></ul></div>
+      </div>
+      </div></div></div>
       <!--ag-ini-->
       <div class="desenho ag-fig" id="agentes">
         <div class="funil-topo">
@@ -1180,22 +1259,8 @@ try{(function(){
     <div class="wrap">
       <div class="sec-head">
         <span class="label"><b>06</b> · Vendas + Customer Success</span>
-        <h2>Onboarding orquestrado com IA, da venda ao cliente ativo.</h2>
-        <p>O método de Onboarding Orquestrado, de Donna Weber, em seis fases. O time comercial e o de Customer Success andam no mesmo trilho, e a IA prepara cada passagem.</p>
-      </div>
-      <div class="desenho funil2" id="funil-cs">
-        <div class="funil-topo">
-          <span class="fig">FIG. 2 · ONBOARDING DE CLIENTES, DA VENDA AO CLIENTE ATIVO</span>
-          <div class="alterna" role="group" aria-label="Escolha a jornada de onboarding">
-            <button type="button" data-j="mercado" aria-pressed="true">Jornada comum no mercado</button>
-            <button type="button" data-j="ia" aria-pressed="false">Jornada com IA</button>
-          </div>
-        </div>
-        <svg id="cs-svg" viewBox="0 32 1120 162" role="img" aria-label="Fases do onboarding de clientes, com quem faz cada fase e o tempo de cada uma"></svg>
-        <ol class="funil-lista" id="cs-lista" aria-label="Fases do onboarding"></ol>
-        <div class="legenda" id="cs-legenda"></div>
-        <div class="comparativo comp-texto" id="cs-comp"></div>
-        <p class="nota-funil">Passe o mouse em cada fase para ver o que muda. As seis fases são do método de Onboarding Orquestrado; a jornada com IA vem de uma aplicação real em startup SaaS e de uma operação Enterprise.</p>
+        <h2>Vendas e CS no mesmo trilho, com regra clara.</h2>
+        <p>Do pedido do cliente ao contrato, e do contrato ao cliente ativo: o mesmo jeito de transformar pedido em escopo e a mesma regra para a IA.</p>
       </div>
       <div class="onb-extra">
         <div class="onb-card">
@@ -1560,6 +1625,29 @@ var DV=({"cores":{"ia":["var(--ocre)","IA"],"sdr":["#5ED3C1","SDR"],"closer":["v
 var DCS=({"cores":{"ia":["var(--ocre)","IA"],"vendas":["var(--blue)","Vendas"],"cs":["#9FB3D1","CS"],"suporte":["#5ED3C1","Suporte"]},"mercado":[["Embarque","promessa na venda",[["vendas",1]],"na venda","O vendedor fecha sem combinar com o cliente o que é sucesso.","expectativa desalinhada desde o início"],["Passagem de bastão","reunião ou planilha",[["vendas",0.5],["cs",0.5]],"2 dias úteis","O CS recebe o cliente por planilha e precisa perguntar tudo de novo.","o cliente repete a própria história"],["Kick-off","CS prepara na mão",[["cs",1]],"preparo do zero","O CS pesquisa o cliente e monta pauta e boas-vindas do zero, cliente por cliente.","primeiro contato frio e sem padrão"],["Adoção","acompanha quando dá",[["cs",0.6],["suporte",0.4]],"registro à mão","O CS registra cada conversa à mão; dúvida básica vira chamado de suporte.","cliente parado só aparece quando reclama"],["Revisão","sem medição",[["cs",1]],"quando dá","A satisfação não é medida e o valor entregue não é mostrado ao cliente.","renovação decidida no escuro"],["Expansão","só quando o cliente pede",[["vendas",0.5],["cs",0.5]],"sem rotina","A oportunidade de upgrade aparece por acaso, quando aparece.","receita de expansão perdida"]],"ia":[["Embarque","IA prepara o plano",[["ia",0.4],["vendas",0.6]],"na venda","A IA monta o raio-x do cliente e o vendedor combina as metas antes de fechar.","o cliente sabe o que vai receber"],["Passagem de bastão","IA monta a ficha",[["ia",0.7],["cs",0.3]],"no mesmo dia","A IA monta a ficha de passagem com o CRM e as notas das reuniões de venda.","o CS começa sabendo tudo"],["Kick-off","CS com briefing da IA",[["ia",0.3],["cs",0.7]],"pronto antes","Briefing, pauta e e-mail de boas-vindas apresentando o analista ficam prontos antes da reunião.","primeiro contato próximo e padronizado"],["Adoção","IA registra e alerta",[["ia",0.6],["cs",0.4]],"no mesmo dia","A IA registra cada reunião no CRM, cobra o próximo passo e avisa quando o cliente para de usar.","nenhum cliente esquecido"],["Revisão","IA resume, CS apresenta",[["ia",0.5],["cs",0.5]],"a cada ciclo","A IA junta reuniões, uso e pesquisa de satisfação num relatório de valor; o CS apresenta.","o valor entregue fica visível"],["Expansão","IA aponta, Vendas e CS agem",[["ia",0.3],["cs",0.35],["vendas",0.35]],"toda semana","A IA lê os dados de uso e aponta quem está pronto para o plano maior.","upgrade com timing certo"]],"comp":[["Passagem para o CS","contexto se perde","histórico completo"],["Registro no CRM","à mão","automático"],["Cliente parado","visto tarde","alerta no dia"],["Satisfação","não medida","medida a cada ciclo"]]});
 var f1=montaFunil(DV,'funil','funil',' (para cada 100 abordagens)');
 montaFunil(DCS,'funil-cs','cs','');
+(function(){
+  var chaves=[].slice.call(document.querySelectorAll('.chave button'));
+  var fig=[].slice.call(document.querySelectorAll('#funil .alterna-eq button'));
+  var casos=[].slice.call(document.querySelectorAll('.alterna-casos button'));
+  var modo='vendas';
+  function muda(m){
+    if(m===modo) return; modo=m;
+    document.body.setAttribute('data-modo',m);
+    chaves.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.modo===m?'true':'false')});
+    document.querySelectorAll('.vira-in').forEach(function(v){
+      var f=v.querySelector('.face-v'), c=v.querySelector('.face-cs');
+      [f,c].forEach(function(x){var on=(x===c)===(m==='cs');x.inert=!on;if(on)x.removeAttribute('aria-hidden');else x.setAttribute('aria-hidden','true');});
+    });
+    var alvo=m==='cs'?'cs':'comercial';
+    fig.forEach(function(b){if(b.dataset.eq===alvo&&b.getAttribute('aria-pressed')!=='true')b.click();});
+    casos.forEach(function(b){if(b.dataset.area===alvo&&b.getAttribute('aria-pressed')!=='true')b.click();});
+    setTimeout(function(){window.dispatchEvent(new Event('resize'));},950);
+  }
+  chaves.forEach(function(b){b.addEventListener('click',function(){muda(b.dataset.modo)})});
+  fig.forEach(function(b){b.addEventListener('click',function(){muda(b.dataset.eq==='cs'?'cs':'vendas')})});
+  casos.forEach(function(b){b.addEventListener('click',function(){muda(b.dataset.area==='cs'?'cs':'vendas')})});
+})();
+
 (function(){
   var bs=document.querySelectorAll('#funil .alterna-eq button'); if(!f1) return;
   bs.forEach(function(b){b.addEventListener('click',function(){

@@ -1413,17 +1413,106 @@ document.querySelectorAll('.copiar').forEach(function(b){
 });
 </script>
 
-<!-- contador de visitas (GoatCounter, sem cookies): visitas e cliques no WhatsApp; nenhum dado digitado é enviado -->
+<!-- contador de visitas (GoatCounter, sem cookies): visitas, partes vistas, tempo, perguntas abertas e cliques; nenhum dado digitado é enviado -->
 <script data-goatcounter="https://derlinsiqueira.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 <script id="contador-cliques">
 (function(){
-  function conta(nome){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'whatsapp-'+nome,title:'Clique no WhatsApp: '+nome,event:true});}
+  /* Contagem do que acontece na página, sem nome e sem nada do que a pessoa digita.
+     Fonte única: visitas-sites/contador-sites.js (o mesmo nos dois sites). */
+  var fila=[],enviados={},tenta=0;
+  function envia(){
+    if(window.goatcounter&&goatcounter.count){while(fila.length){var x=fila.shift();goatcounter.count({path:x[0],title:x[1],event:true});}return;}
+    if(fila.length&&tenta++<30)setTimeout(envia,1000);
+  }
+  function conta(p,t){fila.push([p,t]);envia();}
+  function uma(p,t){if(enviados[p])return;enviados[p]=1;conta(p,t);}
+  function limpa(t){return String(t||'').replace(/\s+/g,' ').trim();}
+  function slug(t){return limpa(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50);}
+  var pg=(location.pathname.split('/').pop()||'').replace(/\.html?$/,'');if(pg==='index')pg='';
+  var pre=pg?pg+'-':'';
+  function secao(el){return el&&el.closest&&el.closest('section[id]');}
+
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
-    if(!a||e.defaultPrevented)return;
-    var s=a.closest('main section[id]');
-    conta(a.classList.contains('flutua')?'botao-flutuante':s?s.id:a.closest('footer')?'rodape':a.closest('main')&&a.closest('main section')!==document.querySelector('main section')?'meio-da-pagina':'topo');
+    var t=e.target;if(!t.closest)return;
+    // WhatsApp: em qual parte da página a pessoa tocou
+    var a=t.closest('a[href*="wa.me/"]');
+    if(a&&!e.defaultPrevented){
+      var s=a.closest('main section[id]');
+      var nome=a.classList.contains('flutua')?'botao-flutuante':s?s.id:a.closest('footer')?'rodape':a.closest('main')&&a.closest('main section')!==document.querySelector('main section')?'meio-da-pagina':'topo';
+      conta('whatsapp-'+nome,'Clique no WhatsApp: '+nome);
+    }
+    // outros links: Instagram, mapa, LinkedIn, telefone, e-mail e outros sites
+    var l=t.closest('a[href]');
+    if(l&&!/wa\.me\//.test(l.href)){
+      var h=l.getAttribute('href'),d=null;
+      if(/instagram\.com/i.test(h))d=['instagram','Instagram'];
+      else if(/google\.[a-z.]+\/maps|maps\.app\.goo|goo\.gl\/maps/i.test(h))d=['mapa','Mapa ou rota'];
+      else if(/linkedin\.com/i.test(h))d=['linkedin','LinkedIn'];
+      else if(/^tel:/i.test(h))d=['telefone','Telefone'];
+      else if(/^mailto:/i.test(h))d=['email','E-mail'];
+      else if(/^https?:/i.test(h)&&l.hostname!==location.hostname){var o=l.hostname.replace(/^www\./,'');d=['site-'+o,'Outro site: '+o];}
+      if(d)conta('link-'+d[0],'Clique: '+d[1]);
+    }
+    // pousada: abriu a consulta de uma suíte
+    var su=t.closest('[data-suite]');
+    if(su)uma('suite-'+su.getAttribute('data-suite'),'Abriu a consulta da Suíte '+su.getAttribute('data-suite'));
+    // pousada: ampliou uma foto
+    var f=t.closest('.praia-fotos .real, .galeria .com-foto, .galeria .real, .suite > .com-foto, .minis .img');
+    if(f&&!f.getAttribute('data-video')){var sf=secao(f);uma('foto-'+pre+(sf?sf.id:'pagina'),'Ampliou foto: '+(sf?sf.id:'página'));}
   });
+
+  // vídeo da pousada aberto
+  if(typeof window.abreVideo==='function'){
+    var av=window.abreVideo;
+    window.abreVideo=function(src,poster,origem){var sv=secao(origem);uma('video-'+pre+(sv?sv.id:'pagina'),'Abriu vídeo: '+(sv?sv.id:'página'));return av.apply(this,arguments);};
+  }
+
+  // pergunta aberta (perguntas frequentes e outros "ver mais")
+  document.addEventListener('toggle',function(e){
+    var d=e.target;if(!d||d.tagName!=='DETAILS'||!d.open)return;
+    var sm=d.querySelector('summary');var q=limpa(sm&&(sm.innerText||sm.textContent));if(!q)return;
+    uma('pergunta-'+pre+slug(q),'Abriu: '+q.slice(0,90));
+  },true);
+
+  // começou a preencher (nada do que foi digitado é enviado)
+  function comecou(e){
+    var t=e.target;if(!t.closest)return;
+    if(t.closest('#form-suite')){var n=(limpa((document.getElementById('fs-titulo')||{}).textContent).match(/\d+/)||[])[0];uma('consulta-iniciada-'+(n?'suite-'+n:'suite'),'Começou a consultar'+(n?' a Suíte '+n:' uma suíte'));}
+    else if(t.closest('form#reserva'))uma('consulta-iniciada-topo','Começou a consultar datas no topo');
+    else if(t.closest('#calculadora'))uma('calculadora-usada','Mexeu na calculadora');
+  }
+  document.addEventListener('input',comecou,true);
+  document.addEventListener('change',comecou,true);
+
+  // consulta enviada sem erro (formulários da pousada)
+  document.addEventListener('submit',function(e){
+    var er=e.target.querySelector('.reserva-erro');
+    if(!er||!er.hidden)return;
+    var n=e.target.closest('#form-suite')&&(document.getElementById('fs-titulo').textContent.match(/\d+/)||[])[0];
+    conta('whatsapp-'+(n?'formulario-suite-'+n:'formulario-topo'),'Clique no WhatsApp: '+(n?'formulario-suite-'+n:'formulario-topo'));
+  });
+
+  // partes da página que a pessoa viu (parou pelo menos 1,5 s nelas)
+  if('IntersectionObserver' in window){
+    var timers={};
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      var s=en.target,id=s.id,vis=en.isIntersecting&&(en.intersectionRatio>=0.4||en.intersectionRect.height>=window.innerHeight*0.5);
+      if(vis&&!timers[id])timers[id]=setTimeout(function(){
+        var hh=limpa((s.querySelector('h1,h2')||{}).textContent).slice(0,80);
+        uma('secao-'+pre+id,'Viu: '+(hh||id));io.unobserve(s);
+      },1500);
+      if(!vis&&timers[id]){clearTimeout(timers[id]);timers[id]=0;}
+    });},{threshold:[0,0.02,0.05,0.1,0.15,0.2,0.3,0.4,0.5,0.6,0.8,1]});
+    document.querySelectorAll('section[id]').forEach(function(s){io.observe(s);});
+  }
+
+  // tempo com a página aberta na tela
+  var seg=0,marcas=[[30,'30s','30 segundos'],[60,'1min','1 minuto'],[180,'3min','3 minutos'],[300,'5min','5 minutos']];
+  var rel=setInterval(function(){
+    if(document.hidden)return;seg++;
+    marcas.forEach(function(m){if(seg===m[0])uma('tempo-'+pre+m[1],'Ficou '+m[2]+' na página');});
+    if(seg>300)clearInterval(rel);
+  },1000);
 })();
 </script>
 </body>

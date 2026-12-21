@@ -1413,5 +1413,18 @@ document.querySelectorAll('.copiar').forEach(function(b){
 });
 </script>
 
+<!-- contador de visitas (GoatCounter, sem cookies): visitas e cliques no WhatsApp; nenhum dado digitado é enviado -->
+<script data-goatcounter="https://derlinsiqueira.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+<script id="contador-cliques">
+(function(){
+  function conta(nome){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'whatsapp-'+nome,title:'Clique no WhatsApp: '+nome,event:true});}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
+    if(!a||e.defaultPrevented)return;
+    var s=a.closest('main section[id]');
+    conta(a.classList.contains('flutua')?'botao-flutuante':s?s.id:a.closest('footer')?'rodape':a.closest('main')&&a.closest('main section')!==document.querySelector('main section')?'meio-da-pagina':'topo');
+  });
+})();
+</script>
 </body>
 </html>
